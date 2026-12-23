@@ -5,11 +5,12 @@
 
 /* Site title and description styling */
 h1.site-title {
-    font-size: 40px;
+    font-size: clamp(26px, 8vw, 40px);
     font-style: italic;
     color: #000;
     font-family: var(--font-revalia), cursive;
     text-shadow: 0 0 8px #FFF;
+    overflow-wrap: break-word;
 }
 
 .site-description {

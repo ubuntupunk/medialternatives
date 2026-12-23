@@ -1,9 +1,9 @@
-# Temporary Cloudflare Failover Plan — medialternatives.com
+# Cloudflare Workers Hosting / Failover Plan — medialternatives.com
 
-**Status**: Cutover complete — production Workers Routes active on Workers Free; CPU hardening deployed; rollback procedure ready  
+**Status**: Active — site currently served by Cloudflare Workers Routes on Workers Free (kept for now due to performance; reversible). CPU hardening deployed; failback procedure ready.  
 **Owner**: Dev Team  
 **Created**: 2026-11-24  
-**Tracking**: `medialternatives-8vv` (failover), `medialternatives-a6n` (Vercel CPU root cause)
+**Tracking**: `medialternatives-8vv` (hosting/failover), `medialternatives-a6n` (Vercel CPU root cause)
 
 ---
 

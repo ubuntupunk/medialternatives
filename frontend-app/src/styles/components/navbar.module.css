@@ -1,26 +1,27 @@
 .navbar {
   justify-content: center;
   background-color: #e3e3e3 !important; /* Match body background */
-  font-family: 'Revalia', serif !important;
+  font-family: var(--font-revalia), serif !important;
   text-align: center;
 }
 
-.navbar .container {
+/* Target Bootstrap's global classes via :global so the scoped module rules apply */
+.navbar :global(.container) {
   justify-content: center !important;
 }
 
-.navbar .navbar-nav {
+.navbar :global(.navbar-nav) {
   margin: 0 auto !important;
   flex-direction: row !important;
 }
 
-.navbar .navbar-toggler {
-  margin: 0 auto !important;
-}
-
-.navbar-nav .nav-link {
-  font-family: 'Revalia', serif !important;
+.navbar :global(.navbar-nav .nav-link) {
+  font-family: var(--font-revalia), serif !important;
   font-size: 18px;
   color: #000;
   text-shadow: 0 0 6px #FFF;
+}
+
+.navbar :global(.navbar-toggler) {
+  margin: 0 auto !important;
 }

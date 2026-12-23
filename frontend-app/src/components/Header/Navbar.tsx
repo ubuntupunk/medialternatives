@@ -52,32 +52,32 @@ const Navbar: React.FC = () => {
         <div className="collapse navbar-collapse justify-content-center" id="navbarNav">
           <ul className="navbar-nav">
             <li className="nav-item">
-              <Link href="/about" className={`nav-link ${styles.navLink}`}>
+              <Link href="/about" className="nav-link">
                 About
               </Link>
             </li>
             <li className="nav-item">
-              <Link href="/support" className={`nav-link ${styles.navLink}`}>
+              <Link href="/support" className="nav-link">
                 Support
               </Link>
             </li>
             <li className="nav-item">
-              <Link href="/case" className={`nav-link ${styles.navLink}`}>
+              <Link href="/case" className="nav-link">
                 Case
               </Link>
             </li>
             <li className="nav-item">
-              <Link href="/republish" className={`nav-link ${styles.navLink}`}>
+              <Link href="/republish" className="nav-link">
                 Republish
               </Link>
             </li>
             <li className="nav-item">
-              <Link href="/environment" className={`nav-link ${styles.navLink}`}>
+              <Link href="/environment" className="nav-link">
                 Environment
               </Link>
             </li>
             <li className="nav-item">
-              <Link href="/handbook" className={`nav-link ${styles.navLink}`}>
+              <Link href="/handbook" className="nav-link">
                 Handbook
               </Link>
             </li>

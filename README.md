@@ -11,6 +11,10 @@ This WordPress site serves as a platform for media activism education and resour
 - **Educational Resources**: Tools and guides for alternative media and journalism
 - **Community Features**: Social sharing, commenting, and engagement tools
 
+### Modern Frontend (Migration)
+
+The repository also contains a headless Next.js frontend (`frontend-app/`) that consumes content from WordPress.com (`medialternatives.wordpress.com`) via the public REST API. The site is currently served by Cloudflare Workers (kept for now due to performance), with Vercel as the previous primary/fallback option. The Cloudflare setup remains reversible (see **Cloudflare Workers Hosting** below).
+
 ## ✨ Key Features
 
 ### WordPress Features
@@ -218,6 +222,69 @@ wp search-replace old.com new.com  # Update URLs
 - `WP_ENV=production` - Disables debug, enables optimizations
 - `WP_ENV=staging` - Staging environment settings
 - `WP_ENV=development` - Enables debug, allows file modifications
+
+## ☁️ Cloudflare Workers Hosting (Current)
+
+The Next.js frontend is currently served by Cloudflare Workers (kept for now due to performance). This is **not** a DNS cutover: Cloudflare Workers Routes intercept traffic on the zone, so moving back to Vercel is just removing the routes.
+
+### Architecture
+
+- **Current host**: Cloudflare Worker `medialternatives-failover` (Workers Free)
+- **Fallback/previous primary**: Vercel (`medialternatives.com`)
+- **Routes** (active): `medialternatives.com/*`, `www.medialternatives.com/*`
+- **Origin content**: WordPress.com public REST API (`medialternatives.wordpress.com`)
+- **Build/deploy adapter**: OpenNext for Cloudflare (`@opennextjs/cloudflare`) from `frontend-app/`
+
+### Key Config (in `frontend-app/`)
+
+- `wrangler.toml`: Worker name/bindings/observability.
+- `open-next.config.ts`: R2 incremental cache + regional cache, DO queue with cache dedupe (`regionalCacheTtlSec: 30`), DO tag purge, and `enableCacheInterception`.
+- `src/middleware.ts`: cheap 404 for legacy WordPress probe paths (`/wp-login.php`, `/xmlrpc.php`, `/wp-admin/*`, `/wp-content/*`, `/wp-includes/*`) and 403 for high-volume scraper/AI crawler UAs.
+- Cloudflare WAF custom rules (zone `http_request_firewall_custom`): block the same legacy paths and scraper/AI UAs at the edge before Worker invocation.
+
+### Secrets / Credentials
+
+Do **not** commit Cloudflare secrets. Worker secrets are managed with Wrangler:
+
+```bash
+cd frontend-app
+pnpm exec wrangler secret list --env-file /dev/null
+pnpm exec wrangler secret put REVALIDATE_SECRET --env-file /dev/null
+```
+
+Required Worker secrets:
+
+- `CACHE_PURGE_API_TOKEN` — Cloudflare token with Cache Purge permission (used by OpenNext tag purge).
+- `CACHE_PURGE_ZONE_ID` — zone ID for cache purge.
+- `REVALIDATE_SECRET` — protects `POST /api/revalidate` (unauthenticated requests return 401).
+
+Local Wrangler OAuth config lives outside the repo (`~/.config/.wrangler/config/default.toml`). Use `--env-file /dev/null` for Wrangler commands to avoid a broken local `.env.local` `CLOUDFLARE_API_TOKEN` overriding OAuth.
+
+### Common Commands
+
+From the repo root (see `justfile`):
+
+```bash
+just cf-tail            # live Worker logs (JSON)
+just cf-tail-errors     # only failed invocations
+just cf-deployments     # deployment history
+just cf-versions        # version history
+```
+
+Manual deploy (from `frontend-app/`):
+
+```bash
+pnpm run build:cloudflare
+OPEN_NEXT_DEPLOY=true pnpm exec wrangler deploy --env-file /dev/null
+```
+
+### Rollback / Failback to Vercel
+
+1. Confirm Vercel is healthy.
+2. Delete both Workers Routes (`medialternatives.com/*`, `www.medialternatives.com/*`) in Cloudflare dashboard/API.
+3. Keep the Worker deployed but idle for future use/failover.
+
+For full operational details and validation evidence, see [`FALLOVER.md`](FALLOVER.md).
 
 ## 📊 Analytics & Monitoring
 

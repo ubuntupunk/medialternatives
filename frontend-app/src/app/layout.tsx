@@ -6,7 +6,6 @@ import Layout from "@/components/Layout/Layout"; // Import the custom Layout com
 import StructuredData from "@/components/SEO/StructuredData";
 import { WordPressAuthProvider } from "@/contexts/WordPressAuthContext";
 import AddToHomeScreen from "@/components/UI/AddToHomeScreen";
-import { SpeedInsights } from "@vercel/speed-insights/next"
 
 /**
  * Configure Copse Google Font
@@ -186,20 +185,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${copse.variable} ${quattrocento.variable} ${revalia.variable} ${quicksand.variable} ${roboto.variable}`}
+    >
       <head>
-        {/* Viewport and Mobile Configuration */}
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        {/* Mobile/PWA metadata emitted once by Next.js metadata above; keep non-duplicated extras here */}
         <meta name="theme-color" content="#0031FF" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Media Alternatives" />
         <meta name="msapplication-TileColor" content="#0031FF" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
-        
-        {/* PWA Manifest */}
-        <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         
         {/* Preconnect to external domains for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -252,12 +246,11 @@ export default function RootLayout({
         {/* Structured Data for Organization and Website */}
         <StructuredData type="website" />
       </head>
-      <body className={`${copse.variable} ${quattrocento.variable} ${revalia.variable} ${quicksand.variable} ${roboto.variable}`}>
+      <body>
         <WordPressAuthProvider>
           <Layout>
             {children}
           </Layout>
-          <SpeedInsights/>
           <AddToHomeScreen />
         </WordPressAuthProvider>
       </body>
