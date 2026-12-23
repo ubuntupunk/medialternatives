@@ -10,7 +10,7 @@ import { purgeCache } from '@opennextjs/cloudflare/overrides/cache-purge/index';
  * Workers Free allows only 10 ms of CPU per request. The defaults boot the
  * Next server for every ISR hit, which routinely exceeds that budget.
  * These overrides keep cached pages on the fast path so the Worker stays
- * within the Free limit during the temporary Vercel failover.
+ * within the Free limit on the current Cloudflare Workers host.
  */
 export default defineCloudflareConfig({
   // Regional Cache API avoids repeated R2 reads. With long-lived mode the
