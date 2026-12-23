@@ -106,7 +106,7 @@ The core issue: `fs.readFile` at request-time reads `src/content/*.md` but markd
 
 ## Remaining Work
 
-1. **`medialternatives-sn3` (P2):** Replace corrupted `public/images/handbook-cover.jpg`; move sidebar category fetch server-side to remove browser CORS/403; address `audio.com` iframe blockage; investigate mobile tap targets.
+1. **`medialternatives-sn3` (P2):** Replace corrupted `public/images/handbook-cover.jpg` — **DONE** (commit `742588e4`). Image restored from valid JFIF JPEG at `2c390f96`; deployed version `c6e581fc`. Remaining items: server-side categories CORS, `audio.com` iframe block, mobile tap targets.
 2. **`medialternatives-a6n` (P1, blocked):** Investigate Vercel CPU overage when Vercel auth/telemetry is available.
 3. **Failback (when Vercel restored):** delete Workers Routes `2d38c55884a443c3a6b678fd42a24e9e` (`medialternatives.com/*`) and `06f5022d9829401593b9adda44ed74b1` (`www.medialternatives.com/*`) — no DNS change required.
 
