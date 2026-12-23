@@ -23,7 +23,7 @@
 | Secure on-demand revalidation endpoint | ✅ Done | Dev Team | 0.25h | 0.1h | Set `REVALIDATE_SECRET` Worker secret; unauthenticated POST → 401, authenticated POST → 200 |
 | Apply safe web design review fixes | ✅ Done | Dev Team | 0.5h | 0.5h | Mobile title clamp, `:root` font-var scoping, navbar CSS module `:global`, duplicate head tags, removed Vercel SpeedInsights; `build:cloudflare` passed; deployed live version `6fe32eb5` and verified |
 | Investigate Vercel CPU overage | 📋 Planned | Dev Team | 2h | - | `medialternatives-a6n`; blocked on Vercel auth/telemetry |
-| Fix `/about` 500 on Cloudflare Workers | 📋 Planned | Dev Team | 1h | - | `medialternatives-rds`; request-time `fs.readFile` of `src/content/about.md` unavailable in Worker |
+| Fix `/about` 500 on Cloudflare Workers | ✅ Done | Dev Team | 1h | 30m | `medialternatives-rds`; fixed via webpack `asset/source` module rule to bundle .md files. Also fixed `/support`, `/republish`, `/case`, `/environment` which had the same issue. Deployed version `baa19c5c`. |
 | Resolve remaining design review findings | 📋 Planned | Dev Team | 2h | - | `medialternatives-sn3`; corrupted cover image, legacy button/tag contrast, client categories CORS, audio.com iframe |
 | Rollback to Vercel when restored | 📋 Planned | Dev Team | 0.25h | - | Delete Workers Routes; no DNS change |
 
