@@ -82,6 +82,14 @@ const nextConfig: NextConfig = {
     removeConsole: false,
   },
 
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.md$/,
+      type: 'asset/source',
+    });
+    return config;
+  },
+
   // Vercel-only rewrites moved here so Cloudflare Workers gets the same routes.
   async rewrites() {
     return [

@@ -1,15 +1,12 @@
 import React from 'react';
-import { promises as fs } from 'fs';
-import path from 'path';
 import { wordpressApi } from '@/services/wordpress-api';
 import PostCard from '@/components/Posts/PostCard';
 import PostCardBig from '@/components/Posts/PostCardBig';
 import { WordPressPost } from '@/types/wordpress';
+import environmentContent from '@/content/environment.md';
 
 const EnvironmentPage: React.FC = async () => {
-  const filePath = path.join(process.cwd(), 'src', 'content', 'environment.md');
-  const urlsContent = await fs.readFile(filePath, 'utf8');
-  const urls = urlsContent.split('\n').filter(url => url.trim() !== '');
+  const urls = environmentContent.split('\n').filter((url: string) => url.trim() !== '');
 
   const posts: (WordPressPost | null)[] = await Promise.all(
     urls.map(async (url) => {

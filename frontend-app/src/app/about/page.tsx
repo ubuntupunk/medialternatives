@@ -1,10 +1,9 @@
  import React from 'react';
- import { promises as fs } from 'fs';
- import path from 'path';
  import ReactMarkdown from 'react-markdown';
  import remarkGfm from 'remark-gfm';
  import rehypeRaw from 'rehype-raw';
  import Image from 'next/image';
+ import aboutContent from '@/content/about.md';
 
 // YouTube Video Component
 const YouTubeEmbed: React.FC<{ videoId: string }> = ({ videoId }) => (
@@ -18,12 +17,9 @@ const YouTubeEmbed: React.FC<{ videoId: string }> = ({ videoId }) => (
   </div>
 );
 
- const AboutPage: React.FC = async () => {
-   const filePath = path.join(process.cwd(), 'src', 'content', 'about.md');
-   const markdownContent = await fs.readFile(filePath, 'utf8');
-
+ const AboutPage: React.FC = () => {
    // Remove the first heading from markdown since it's in the blue box
-   const processedMarkdown = markdownContent
+   const processedMarkdown = aboutContent
      .replace(/^# About Us\n/, '') // Remove "# About Us" line
      .trim();
 

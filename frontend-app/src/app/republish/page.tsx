@@ -1,10 +1,9 @@
  import React from 'react';
- import { promises as fs } from 'fs';
- import path from 'path';
  import ReactMarkdown from 'react-markdown';
  import remarkGfm from 'remark-gfm';
  import rehypeRaw from 'rehype-raw';
  import Image from 'next/image';
+ import publishContent from '@/content/publish.md';
 
  interface ElementNode {
    type: 'element';
@@ -17,9 +16,8 @@
    value?: string;
  }
 
- const RepublishPage: React.FC = async () => {
-   const filePath = path.join(process.cwd(), 'src', 'content', 'publish.md');
-   const markdownContent = await fs.readFile(filePath, 'utf8');
+ const RepublishPage: React.FC = () => {
+   const markdownContent = publishContent;
 
     return (
       <div className="republish-page py-4">

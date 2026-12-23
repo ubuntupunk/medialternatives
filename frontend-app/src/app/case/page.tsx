@@ -1,11 +1,10 @@
 import React from 'react';
-import { promises as fs } from 'fs';
-import path from 'path';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import Image from 'next/image';
 import CaseTabs from './CaseTabs';
+import caseContent from '@/content/case.md';
 
 
 const DocumentsSection: React.FC<{ content: string }> = ({ content }) => (
@@ -111,13 +110,10 @@ const DocumentsSection: React.FC<{ content: string }> = ({ content }) => (
   </ReactMarkdown>
 );
 
-const CasePage: React.FC = async () => {
-  const filePath = path.join(process.cwd(), 'src', 'content', 'case.md');
-  const markdownContent = await fs.readFile(filePath, 'utf8');
-
+const CasePage: React.FC = () => {
   return (
     <div className="container my-4">
-      <CaseTabs documentsContent={<DocumentsSection content={markdownContent} />} />
+      <CaseTabs documentsContent={<DocumentsSection content={caseContent} />} />
     </div>
   );
 };

@@ -1,17 +1,13 @@
  import React from 'react';
- import { promises as fs } from 'fs';
- import path from 'path';
  import ReactMarkdown from 'react-markdown';
  import remarkGfm from 'remark-gfm';
  import rehypeRaw from 'rehype-raw';
  import Image from 'next/image';
+ import supportContent from '@/content/support.md';
 
- const SupportPage: React.FC = async () => {
-   const filePath = path.join(process.cwd(), 'src', 'content', 'support.md');
-   const markdownContent = await fs.readFile(filePath, 'utf8');
-
+ const SupportPage: React.FC = () => {
    // Split content into sections
-   const contentParts = markdownContent.split('\n\n');
+   const contentParts = supportContent.split('\n\n');
    const quoteSection = contentParts[0];
    const mainContent = contentParts.slice(1).join('\n\n');
 
