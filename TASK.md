@@ -21,7 +21,7 @@
 | Configure Cloudflare WAF custom rules | ✅ Done | Dev Team | 0.5h | 0.25h | Created ruleset `ab1fdaf4374e4665af5d69b3e174a978` via Cloudflare MCP; bot UAs and legacy paths now blocked at edge, redundant zone cache rule deleted |
 | Verify CPU/limits and DO queue under live traffic | ✅ Done | Dev Team | 0.5h | 0.5h | 17,199 Worker invocations with 0 CPU-limit errors after hardening; on-demand revalidation observed end-to-end via live tail |
 | Secure on-demand revalidation endpoint | ✅ Done | Dev Team | 0.25h | 0.1h | Set `REVALIDATE_SECRET` Worker secret; unauthenticated POST → 401, authenticated POST → 200 |
-| Apply safe web design review fixes | ✅ Done | Dev Team | 0.5h | 0.5h | Mobile title clamp, `:root` font-var scoping, navbar CSS module `:global`, duplicate head tags, removed Vercel SpeedInsights; `build:cloudflare` + local verification passed |
+| Apply safe web design review fixes | ✅ Done | Dev Team | 0.5h | 0.5h | Mobile title clamp, `:root` font-var scoping, navbar CSS module `:global`, duplicate head tags, removed Vercel SpeedInsights; `build:cloudflare` passed; deployed live version `6fe32eb5` and verified |
 | Investigate Vercel CPU overage | 📋 Planned | Dev Team | 2h | - | `medialternatives-a6n`; blocked on Vercel auth/telemetry |
 | Fix `/about` 500 on Cloudflare Workers | 📋 Planned | Dev Team | 1h | - | `medialternatives-rds`; request-time `fs.readFile` of `src/content/about.md` unavailable in Worker |
 | Resolve remaining design review findings | 📋 Planned | Dev Team | 2h | - | `medialternatives-sn3`; corrupted cover image, legacy button/tag contrast, client categories CORS, audio.com iframe |
