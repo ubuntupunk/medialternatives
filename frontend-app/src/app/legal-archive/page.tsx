@@ -1,8 +1,7 @@
 import { Metadata } from 'next';
 import ReactMarkdown from 'react-markdown';
-import { readFileSync } from 'fs';
-import { join } from 'path';
 import Link from 'next/link';
+import legalArchiveContent from '@/content/legal-archive.md';
 
 export const metadata: Metadata = {
   title: 'Legal Document Archive - Medialternatives',
@@ -11,10 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default function LegalArchivePage() {
-  // Read the markdown content
-  const markdownPath = join(process.cwd(), 'src/content/legal-archive.md');
-  const markdownContent = readFileSync(markdownPath, 'utf8');
-
   return (
     <div className="container-fluid my-5">
       <div className="row">
@@ -96,7 +91,7 @@ export default function LegalArchivePage() {
                 ),
               }}
             >
-              {markdownContent}
+              {legalArchiveContent}
             </ReactMarkdown>
           </div>
 

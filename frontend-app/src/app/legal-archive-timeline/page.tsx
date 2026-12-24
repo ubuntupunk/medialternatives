@@ -1,8 +1,7 @@
 import { Metadata } from 'next';
 import ReactMarkdown from 'react-markdown';
-import { readFileSync } from 'fs';
-import { join } from 'path';
 import Link from 'next/link';
+import timelineContent from '@/content/legal-archive-timeline.md';
 
 export const metadata: Metadata = {
   title: 'Legal Archive Timeline - Medialternatives',
@@ -11,10 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default function LegalArchiveTimelinePage() {
-  // Read the markdown content
-  const markdownPath = join(process.cwd(), 'src/content/legal-archive-timeline.md');
-  const markdownContent = readFileSync(markdownPath, 'utf8');
-
   return (
     <div className="container my-5">
       <div className="row">
@@ -166,7 +161,7 @@ export default function LegalArchiveTimelinePage() {
                 hr: ({ ...props }) => <hr className="my-5 border-2 border-primary" {...props} />,
               }}
             >
-              {markdownContent}
+              {timelineContent}
             </ReactMarkdown>
           </div>
 
