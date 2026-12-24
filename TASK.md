@@ -24,7 +24,10 @@
 | Apply safe web design review fixes | ✅ Done | Dev Team | 0.5h | 0.5h | Mobile title clamp, `:root` font-var scoping, navbar CSS module `:global`, duplicate head tags, removed Vercel SpeedInsights; `build:cloudflare` passed; deployed live version `6fe32eb5` and verified |
 | Investigate Vercel CPU overage | 📋 Planned | Dev Team | 2h | - | `medialternatives-a6n`; blocked on Vercel auth/telemetry |
 | Fix `/about` 500 on Cloudflare Workers | ✅ Done | Dev Team | 1h | 30m | `medialternatives-rds`; fixed via webpack `asset/source` module rule to bundle .md files. Also fixed `/support`, `/republish`, `/case`, `/environment` which had the same issue. Deployed version `baa19c5c`. |
-| Resolve remaining design review findings | 📋 Planned | Dev Team | 2h | - | `medialternatives-sn3`; corrupted cover image, legacy button/tag contrast, client categories CORS, audio.com iframe |
+| Restore corrupted `handbook-cover.jpg` | ✅ Done | Dev Team | 0.25h | 0.25h | Restored valid 819×1157 JFIF JPEG from commit `2c390f96`; deployed version `c6e581fc` |
+| Fix `/legal-archive` and `/legal-archive-timeline` 500s | ✅ Done | Dev Team | 0.5h | 0.25h | Replaced remaining `readFileSync` page renders with bundled markdown imports (`asset/source`); commit `4f6610f3` |
+| Investigate Dec 24 Workers free-tier CPU notice & harden WAF | ✅ Done | Dev Team | 0.5h | 0.25h | Telemetry proved 0 CPU-limit errors on current versions; Dec 22 burst on old `ee352132` caused notice. Added 2 WAF rules to `ab1fdaf4374e4665af5d69b3e174a978` (v3) blocking config/exploit probe paths and aggressive SEO/scraper UAs; verified 403 at edge |
+| Resolve remaining design review findings | 📋 Planned | Dev Team | 2h | - | `medialternatives-sn3`; legacy button/tag contrast (kept by user decision), client categories CORS, audio.com iframe, mobile tap targets |
 | Rollback to Vercel when restored | 📋 Planned | Dev Team | 0.25h | - | Delete Workers Routes; no DNS change |
 
 ### Blockers / Decisions

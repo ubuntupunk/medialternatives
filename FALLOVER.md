@@ -336,6 +336,23 @@ Created via Cloudflare MCP ruleset tools in phase `http_request_firewall_custom`
 - Rule `3cf210e601e54bda9c62a710b726482c`: block legacy WordPress paths (`/wp-login.php`, `/xmlrpc.php`, `/wp-admin/`, `/wp-content/`, `/wp-includes/`)
 - Deleted redundant zone cache rule `e39615356e0b492c97034e8002f51e2e` from ruleset `e5c625c248844bf6be54046d360bb507`; the pre-existing `Cache Everything [Template]` rule was left untouched.
 
+### WAF edge protection extension (2026-12-24)
+
+Cloudflare notice: "Your Workers hit the free tier CPU time limit at least 1,000+ times in the past 24 hours." Observability telemetry showed this was **not** caused by the December 23 design/markdown deploys:
+
+- All ~3,000 sampled `Worker exceeded CPU time limit.` events in the prior 7 days occurred in a single burst on **2026-12-22 13:51–14:26 UTC** on old Worker version `ee352132-59f4-4306-bb00-c4fe9fa8012e` (mixed post/tag pages and legacy WP config probes).
+- Zero CPU-limit errors in the 24h window 2026-12-23 04:44 → 2026-12-24 04:44 UTC, and zero on versions `6fe32eb5`, `baa19c5c`, `c6e581fc`.
+- The notice's rolling 24h window most likely ended near 2026-12-23 14:00 UTC, capturing the tail of the Dec 22 burst.
+
+Added two rules to ruleset `ab1fdaf4374e4665af5d69b3e174a978` (now version 3):
+
+- Rule `38b9ff8b385e4dab86e4d79078b1c5b7`: block config/exploit probe paths before the Worker (`%2e` encoded-dot evasion, `phpinfo`, `docker-compose`, `docker-cloud`, `/.env`, `/var/task/`, `/s3/`, `/tool/view/`, `/.git/`, `/cgi-bin/`, `/actuator/`, `/.aws/`, `/wp-`, `xmlrpc.php`).
+- Rule `902b688d6490454c95712931cb1cf80a`: block additional aggressive SEO/scraper UAs (`serankingbacklinksbot`, `epochal-search`, `semrushbot`, `ahrefsbot`, `bytespider`, `dotbot`, `python-requests`, `scrapy`). Major search engines (e.g. Baiduspider) are intentionally not blocked.
+
+Verified live: normal `/` and `/about` return 200; `/wp-comments-post.php`, `/tool/view/phpinfo%2eview%2ephp`, `/var/task/docker-compose%2eyaml`, and `SERankingBacklinksBot` return 403 at the edge.
+
+Also fixed `/legal-archive` and `/legal-archive-timeline` `readFileSync` 500s by bundling their markdown via the existing webpack `asset/source` rule (commit `4f6610f3`), removing the last remaining `fs.readFileSync` page renders (only `src/app/api/adsense/auth/token-storage.ts` still uses `fs.readFile`, for local AdSense token storage).
+
 ### Monitoring status
 
 - `medialternatives-56k` and `medialternatives-23n` are closed: the post-hardening analytics window shows zero CPU-limit errors, and on-demand revalidation was observed end-to-end with no exceptions.
