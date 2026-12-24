@@ -27,8 +27,8 @@
 | Restore corrupted `handbook-cover.jpg` | ✅ Done | Dev Team | 0.25h | 0.25h | Restored valid 819×1157 JFIF JPEG from commit `2c390f96`; deployed version `c6e581fc` |
 | Fix `/legal-archive` and `/legal-archive-timeline` 500s | ✅ Done | Dev Team | 0.5h | 0.25h | Replaced remaining `readFileSync` page renders with bundled markdown imports (`asset/source`); commit `4f6610f3` |
 | Investigate Dec 24 Workers free-tier CPU notice & harden WAF | ✅ Done | Dev Team | 0.5h | 0.25h | Telemetry proved 0 CPU-limit errors on current versions; Dec 22 burst on old `ee352132` caused notice. Added 2 WAF rules to `ab1fdaf4374e4665af5d69b3e174a978` (v3) blocking config/exploit probe paths and aggressive SEO/scraper UAs; verified 403 at edge |
-| Enlarge mobile tap targets to 44px | ✅ Done | Dev Team | 0.5h | 0.25h | `.read-more-pill`, share buttons, navbar toggler, webring links, tag cloud chips in `additional.css`; legacy palette unchanged |
-| Resolve remaining design review findings | 📋 Planned | Dev Team | 2h | - | `medialternatives-sn3`; legacy button/tag contrast (kept by user decision), client categories CORS, audio.com iframe |
+| Enlarge mobile tap targets to 44px | ✅ Done | Dev Team | 0.5h | 0.3h | `.read-more-pill`, `.continue-reading-btn`, share buttons, navbar toggler, webring links, search submit, tag cloud chips in `additional.css`; legacy palette unchanged; verified live at 375px on Worker version `8fd865cb` |
+| Resolve remaining design review findings | ✅ Done | Dev Team | 2h | 1.5h | `medialternatives-sn3` resolved except external `audio.com` iframe (third-party `X-Frame-Options: sameorigin`); legacy contrast intentionally kept |
 | Rollback to Vercel when restored | 📋 Planned | Dev Team | 0.25h | - | Delete Workers Routes; no DNS change |
 
 ### Blockers / Decisions
@@ -39,6 +39,8 @@
 - Wrangler OAuth access restored on 2026-11-27; bot-UA middleware deployed successfully.
 - `REVALIDATE_SECRET` is stored outside the repo at `/home/ubuntupunk/.config/medialternatives/revalidate-secret`; never commit it.
 - Cloudflare MCP token verification returns `401`, but MCP ruleset tools work and were used for WAF creation/cache-rule cleanup. Wrangler OAuth token has `zone:read` only and cannot edit rulesets.
+- **External blocker (cosmetic):** `https://audio.com/embed.js` and the `audio.com` iframe are blocked by the third party's `X-Frame-Options: sameorigin` / CORP headers; cannot be fixed from our origin. Only resolution is replacing the embed with a plain link to audio.com (not requested).
+- Disk pressure: root filesystem reached 100% during a Wrangler deploy; cleared regenerable `.next/cache` and `.wrangler/tmp` (~1 GB) to complete deploy `8fd865cb`.
 
 ---
 

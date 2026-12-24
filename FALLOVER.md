@@ -355,6 +355,8 @@ Also fixed `/legal-archive` and `/legal-archive-timeline` `readFileSync` 500s by
 
 Deployed Worker version `ee815311-d56f-453e-8229-83a9e055e753` and verified live: `/legal-archive` (200, 152 KB, full archive content), `/legal-archive-timeline` (200, 235 KB, timeline content), `/`, `/about`, `/support`, `/republish`, `/case`, `/environment`, `/handbook` all 200. Telemetry for the 6h window before this deploy showed 500s only on `/legal-archive` (5), `/legal-archive-timeline` (3), and dashboard API probes (`/api/analytics`, `/api/auth/*`, `/api/social/facebook/post`); zero CPU-limit errors in the 24h window ending 2026-12-24 04:44 UTC.
 
+Final mobile tap-target CSS deployed as Worker version `8fd865cb-73dc-4ebb-95e8-2557a1020a53` (verified at 375px: read-more 130×44, share buttons 44×44, navbar toggler 56×44, tag chips 48px tall, search submit ≥44px, legacy colors unchanged, no horizontal overflow). Note: root disk reached 100% during this deploy; cleared regenerable `frontend-app/.next/cache` and `.wrangler/tmp` (~1 GB) before retrying successfully.
+
 ### Monitoring status
 
 - `medialternatives-56k` and `medialternatives-23n` are closed: the post-hardening analytics window shows zero CPU-limit errors, and on-demand revalidation was observed end-to-end with no exceptions.
