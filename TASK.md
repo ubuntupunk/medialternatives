@@ -27,7 +27,8 @@
 | Restore corrupted `handbook-cover.jpg` | ✅ Done | Dev Team | 0.25h | 0.25h | Restored valid 819×1157 JFIF JPEG from commit `2c390f96`; deployed version `c6e581fc` |
 | Fix `/legal-archive` and `/legal-archive-timeline` 500s | ✅ Done | Dev Team | 0.5h | 0.25h | Replaced remaining `readFileSync` page renders with bundled markdown imports (`asset/source`); commit `4f6610f3` |
 | Investigate Dec 24 Workers free-tier CPU notice & harden WAF | ✅ Done | Dev Team | 0.5h | 0.25h | Telemetry proved 0 CPU-limit errors on current versions; Dec 22 burst on old `ee352132` caused notice. Added 2 WAF rules to `ab1fdaf4374e4665af5d69b3e174a978` (v3) blocking config/exploit probe paths and aggressive SEO/scraper UAs; verified 403 at edge |
-| Resolve remaining design review findings | 📋 Planned | Dev Team | 2h | - | `medialternatives-sn3`; legacy button/tag contrast (kept by user decision), client categories CORS, audio.com iframe, mobile tap targets |
+| Enlarge mobile tap targets to 44px | ✅ Done | Dev Team | 0.5h | 0.25h | `.read-more-pill`, share buttons, navbar toggler, webring links, tag cloud chips in `additional.css`; legacy palette unchanged |
+| Resolve remaining design review findings | 📋 Planned | Dev Team | 2h | - | `medialternatives-sn3`; legacy button/tag contrast (kept by user decision), client categories CORS, audio.com iframe |
 | Rollback to Vercel when restored | 📋 Planned | Dev Team | 0.25h | - | Delete Workers Routes; no DNS change |
 
 ### Blockers / Decisions

@@ -353,6 +353,8 @@ Verified live: normal `/` and `/about` return 200; `/wp-comments-post.php`, `/to
 
 Also fixed `/legal-archive` and `/legal-archive-timeline` `readFileSync` 500s by bundling their markdown via the existing webpack `asset/source` rule (commit `4f6610f3`), removing the last remaining `fs.readFileSync` page renders (only `src/app/api/adsense/auth/token-storage.ts` still uses `fs.readFile`, for local AdSense token storage).
 
+Deployed Worker version `ee815311-d56f-453e-8229-83a9e055e753` and verified live: `/legal-archive` (200, 152 KB, full archive content), `/legal-archive-timeline` (200, 235 KB, timeline content), `/`, `/about`, `/support`, `/republish`, `/case`, `/environment`, `/handbook` all 200. Telemetry for the 6h window before this deploy showed 500s only on `/legal-archive` (5), `/legal-archive-timeline` (3), and dashboard API probes (`/api/analytics`, `/api/auth/*`, `/api/social/facebook/post`); zero CPU-limit errors in the 24h window ending 2026-12-24 04:44 UTC.
+
 ### Monitoring status
 
 - `medialternatives-56k` and `medialternatives-23n` are closed: the post-hardening analytics window shows zero CPU-limit errors, and on-demand revalidation was observed end-to-end with no exceptions.

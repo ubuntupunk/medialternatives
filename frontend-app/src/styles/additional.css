@@ -331,17 +331,38 @@ ins.adsbygoogle {
 
     .entry-footer .share-buttons a,
     .share-btn {
-        width: 38px !important;
-        height: 38px !important;
+        width: 44px !important;
+        height: 44px !important;
         padding: 0 !important;
         display: inline-flex !important;
         align-items: center;
         justify-content: center;
-        flex: 0 0 38px !important;
-        max-width: 38px !important;
+        flex: 0 0 44px !important;
+        max-width: 44px !important;
         border-radius: 4px;
         margin: 0 !important;
         transition: all 0.2s ease !important;
+    }
+
+    /* Ensure primary interactive controls meet 44px mobile tap targets (palette unchanged) */
+    .navbar-toggler {
+        min-height: 44px !important;
+    }
+
+    .read-more-pill,
+    .continue-reading-btn {
+        min-height: 44px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    [class*="webringLink"] {
+        min-height: 44px !important;
+    }
+
+    .tagcloud a {
+        line-height: 44px !important;
     }
 
     /* Hover and active states for mobile feedback */
