@@ -357,8 +357,10 @@ ins.adsbygoogle {
         justify-content: center !important;
     }
 
-    [class*="webringLink"] {
+    [class*="webringLink"],
+    button.btn-primary {
         min-height: 44px !important;
+        min-width: 44px !important;
     }
 
     .tagcloud a {
